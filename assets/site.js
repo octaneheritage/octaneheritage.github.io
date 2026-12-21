@@ -9,7 +9,7 @@
   document.getElementById('ck-yes').onclick=function(){choose('accepted');};
   document.getElementById('ck-no').onclick=function(){choose('declined');};
  }}catch(e){}
- var chips=document.querySelectorAll('.chip'), cards=document.querySelectorAll('.card'), search=document.getElementById('search'), empty=document.getElementById('empty');
+ var chips=document.querySelectorAll('.chip'), cards=document.querySelectorAll('#grid .card'), search=document.getElementById('search'), empty=document.getElementById('empty');
  if(cards.length){
   var filter='All cars';
   function apply(){ var q=(search&&search.value||'').toLowerCase(), shown=0;
@@ -19,3 +19,15 @@
   if(search) search.addEventListener('input',apply);
  }
 })();
+
+// Surprise Me
+var surprise=document.getElementById('surprise');
+if(surprise) surprise.onclick=function(){var cars=['audi-rs2-avant', 'audi-sport-quattro-s1-e2', 'bmw-m1', 'ford-escort-rs-cosworth', 'ford-sierra-rs500-cosworth', 'gmc-syclone', 'honda-nsx', 'lada-niva', 'lancia-thema-832', 'lotus-carlton', 'mercedes-benz-190-e-evolution-ii', 'mercedes-benz-500e', 'mercedes-benz-g-class', 'nissan-skyline-gt-r-r32', 'renault-espace-f1', 'volkswagen-golf-evolution', 'volvo-850-t-5r'];location.href='/cars/'+cars[Math.floor(Math.random()*cars.length)]+'/';};
+// Analytics placeholder (privacy-friendly): no GA/tracker loaded until account + consent setup.
+// Events queue locally; partner links use data-partner/data-car/data-product attributes.
+window.ohAnalytics=window.ohAnalytics||[];
+function ohTrack(name,data){try{if(localStorage.getItem('oh-cookie-consent')==='accepted')window.ohAnalytics.push({event:name,data:data||{},ts:Date.now()});}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-partner]');if(a)ohTrack('partner_click',{partner:a.dataset.partner,car:a.dataset.car||'',product:a.dataset.product||'',href:a.href});});
+var ohStart=Date.now(),ohMaxScroll=0;
+addEventListener('scroll',function(){var h=document.documentElement;ohMaxScroll=Math.max(ohMaxScroll,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight));},{passive:true});
+addEventListener('pagehide',function(){ohTrack('engagement',{path:location.pathname,seconds:Math.round((Date.now()-ohStart)/1000),scroll_pct:ohMaxScroll,referrer:document.referrer});});
