@@ -182,3 +182,5 @@ details.credits li{break-inside:avoid;margin-bottom:5px}
 .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .cookie p{margin:0;flex:1 1 280px;color:var(--muted);font-size:15px}.cookie .btn{min-height:42px;padding:8px 18px}
 .article img{border-radius:12px;margin:18px 0 6px}
+.article-faq{margin-top:38px;border-top:1px solid var(--line);padding-top:6px}
+.article-faq h4{font-size:19px;margin:22px 0 6px;color:var(--gold2)}
