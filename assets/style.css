@@ -184,3 +184,16 @@ details.credits li{break-inside:avoid;margin-bottom:5px}
 .article img{border-radius:12px;margin:18px 0 6px}
 .article-faq{margin-top:38px;border-top:1px solid var(--line);padding-top:6px}
 .article-faq h4{font-size:19px;margin:22px 0 6px;color:var(--gold2)}
+
+/* whole-car images: never crop the car (2026-12-21) */
+.hero-bg{background:var(--bg)}
+.hero-bg img{object-fit:contain;object-position:center right;opacity:.62}
+.card-media{background:#100e0a}
+.card-media img{aspect-ratio:4/3;object-fit:contain;object-position:center;background:#100e0a}
+.detail-figure img{aspect-ratio:auto;height:auto;max-height:min(72vh,640px);object-fit:contain;object-position:center;background:#100e0a;margin:0 auto}
+.article-figure img,.article img{width:100%;height:auto;max-height:80vh;object-fit:contain;object-position:center;background:#100e0a;margin-left:auto;margin-right:auto}
+@media (max-width:760px){
+  .hero-bg img{object-position:center;opacity:.45}
+  .detail-figure img{max-height:60vh}
+  .article-figure img,.article img{max-height:70vh}
+}
