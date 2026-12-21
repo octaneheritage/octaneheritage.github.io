@@ -31,3 +31,23 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-par
 var ohStart=Date.now(),ohMaxScroll=0;
 addEventListener('scroll',function(){var h=document.documentElement;ohMaxScroll=Math.max(ohMaxScroll,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight));},{passive:true});
 addEventListener('pagehide',function(){ohTrack('engagement',{path:location.pathname,seconds:Math.round((Date.now()-ohStart)/1000),scroll_pct:ohMaxScroll,referrer:document.referrer});});
+
+
+// Watch the film: reusable lite YouTube embeds.
+// Any .lite-embed[data-youtube-id] loads a youtube-nocookie player only on click.
+document.querySelectorAll('.lite-embed[data-youtube-id]').forEach(function(el){
+  el.addEventListener('click',function(){
+    if(el.dataset.loaded) return;
+    el.dataset.loaded='1';
+    var id=encodeURIComponent(el.dataset.youtubeId);
+    var iframe=document.createElement('iframe');
+    iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+    iframe.title=el.dataset.title||'Octane Heritage film';
+    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen=true;
+    iframe.referrerPolicy='strict-origin-when-cross-origin';
+    el.innerHTML='';
+    el.appendChild(iframe);
+    if(window.ohTrack) ohTrack('video_play',{video_id:el.dataset.youtubeId,path:location.pathname});
+  },{once:true});
+});
