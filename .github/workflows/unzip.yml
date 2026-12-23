@@ -1,5 +1,6 @@
 name: Unzip site
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'octaneheritage-site.zip'
