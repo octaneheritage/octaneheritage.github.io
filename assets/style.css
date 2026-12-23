@@ -237,3 +237,8 @@ details.credits li{break-inside:avoid;margin-bottom:5px}
 .book-author{color:var(--muted);margin:0 0 8px;font-size:.92em}
 .book-card p{margin:0 0 6px}
 .book-card .btn{align-self:flex-start}
+
+/* Partners page (2026-12-23) */
+.partner-grid{margin:26px 0 8px}
+.partner-links{margin:0;padding-left:20px;color:#e6dcc4}
+.partner-links li{margin-bottom:6px}
