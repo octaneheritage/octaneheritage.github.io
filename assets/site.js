@@ -57,7 +57,7 @@ addEventListener('pagehide',function(){ohTrack('engagement',{path:location.pathn
 
 // Surprise Me
 var surprise=document.getElementById('surprise');
-if(surprise) surprise.onclick=function(){var cars=['audi-rs2-avant', 'audi-sport-quattro-s1-e2', 'bmw-m1', 'ford-escort-rs-cosworth', 'ford-sierra-rs500-cosworth', 'gmc-syclone', 'honda-nsx', 'lada-niva', 'lancia-thema-832', 'lotus-carlton', 'mercedes-benz-190-e-evolution-ii', 'mercedes-benz-500e', 'mercedes-benz-g-class', 'nissan-skyline-gt-r-r32', 'renault-espace-f1', 'volkswagen-golf-evolution', 'volvo-850-t-5r'];location.href='/cars/'+cars[Math.floor(Math.random()*cars.length)]+'/';};
+if(surprise) surprise.onclick=function(){var cars=['audi-rs2-avant', 'audi-sport-quattro-s1-e2', 'bmw-m1', 'ford-escort-rs-cosworth', 'ford-sierra-rs500-cosworth', 'south-african-bmws', 'gmc-syclone', 'honda-nsx', 'lada-niva', 'lancia-thema-832', 'lotus-carlton', 'mercedes-benz-190-e-evolution-ii', 'mercedes-benz-500e', 'mercedes-benz-g-class', 'nissan-skyline-gt-r-r32', 'renault-espace-f1', 'volkswagen-golf-evolution', 'volvo-850-t-5r'];location.href='/cars/'+cars[Math.floor(Math.random()*cars.length)]+'/';};
 
 // Watch the film: reusable lite YouTube embeds.
 // Any .lite-embed[data-youtube-id] loads a youtube-nocookie player only on click.

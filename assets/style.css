@@ -227,3 +227,13 @@ details.credits li{break-inside:avoid;margin-bottom:5px}
 .lite-embed:focus-visible{outline:3px solid var(--gold,#c9a227);outline-offset:3px}
 .lite-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .watch-film-fallback{font-size:14px;margin-top:10px!important}
+
+/* Further Reading: Bookshop.org affiliate books (2026-12-23) */
+.further-reading{margin-top:44px;border-top:1px solid var(--line);padding-top:30px}
+.further-intro{color:var(--muted);max-width:640px}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0 10px}
+.book-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px;border:1px solid var(--gold,#c9a227);border-radius:12px;background:rgba(201,162,39,.06)}
+.book-card h3{font-size:24px;margin:0 0 4px;line-height:1.15}
+.book-author{color:var(--muted);margin:0 0 8px;font-size:.92em}
+.book-card p{margin:0 0 6px}
+.book-card .btn{align-self:flex-start}
