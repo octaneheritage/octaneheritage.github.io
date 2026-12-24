@@ -1,0 +1,28 @@
+name: Pin redirects
+on:
+  push:
+    paths:
+      - ".github/workflows/redir.yml"
+permissions:
+  contents: write
+jobs:
+  redir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Redirect pin pages to articles
+        run: |
+          python3 - <<'PY'
+          slugs=["honda-nsx","ford-sierra-rs500-cosworth","mercedes-benz-500e","lancia-thema-832","south-african-bmws","ford-escort-rs-cosworth"]
+          for slug in slugs:
+              url=f"https://octaneheritage.com/cars/{slug}/"
+              page=f"<!doctype html><html><head><meta charset='utf-8'><title>Octane Heritage</title><meta http-equiv='refresh' content='0; url={url}'><link rel='canonical' href='{url}'><meta property='og:image' content='https://octaneheritage.com/assets/pins/{slug}.jpg'><script>location.replace('{url}')</script></head><body><a href='{url}'>Read the article</a><img src='/assets/pins/{slug}.jpg' alt='' width='1000' height='1500'></body></html>"
+              open(f"pins/{slug}/index.html","w").write(page)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pins
+          git diff --cached --quiet || git commit -m "Redirect pin pages to articles"
+          git push
