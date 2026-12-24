@@ -28,9 +28,9 @@ jobs:
           unzip -q octaneheritage-site.zip -d .unzip-tmp
           if [ "$(find .unzip-tmp -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 1 ] && [ ! -f .unzip-tmp/index.html ]; then
             inner="$(find .unzip-tmp -mindepth 1 -maxdepth 1 -type d)"
-            rsync -a --delete --exclude ".git" --exclude ".github" --exclude "CNAME" "$inner"/ ./
+            rsync -a --delete --exclude ".git" --exclude ".github" --exclude "CNAME" --exclude ".unzip-tmp" --exclude "octaneheritage-site.zip" "$inner"/ ./
           else
-            rsync -a --delete --exclude ".git" --exclude ".github" --exclude "CNAME" .unzip-tmp/ ./
+            rsync -a --delete --exclude ".git" --exclude ".github" --exclude "CNAME" --exclude ".unzip-tmp" --exclude "octaneheritage-site.zip" .unzip-tmp/ ./
           fi
           rm -rf .unzip-tmp octaneheritage-site.zip
           rm -f .github/workflows/unzip.yml
