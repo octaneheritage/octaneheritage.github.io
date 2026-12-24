@@ -1,0 +1,35 @@
+name: Pin og images
+on:
+  push:
+    paths:
+      - ".github/workflows/og.yml"
+permissions:
+  contents: write
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set portrait og image on articles and redirect pin pages
+        run: |
+          python3 - <<'PY'
+          import re
+          slugs=["honda-nsx","ford-sierra-rs500-cosworth","mercedes-benz-500e","lancia-thema-832","south-african-bmws","ford-escort-rs-cosworth"]
+          for slug in slugs:
+              p=f"cars/{slug}/index.html"
+              h=open(p,encoding="utf-8").read()
+              url=f"https://octaneheritage.com/assets/pins/{slug}.jpg"
+              h=re.sub(r"(<meta[^>]+property=[\"']og:image[\"'][^>]+content=[\"'])[^\"']*",r"\g<1>"+url,h)
+              h=re.sub(r"(<meta[^>]+content=[\"'])[^\"']*([\"'][^>]+property=[\"']og:image)",r"\g<1>"+url+r"\g<2>",h)
+              if "og:image" not in h:
+                  h=h.replace("</head>",f"<meta property='og:image' content='{url}'></head>",1)
+              open(p,"w",encoding="utf-8").write(h)
+              print(slug,"og:image" in h)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cars
+          git diff --cached --quiet || git commit -m "Use portrait pin images as og:image"
+          git push
