@@ -247,3 +247,7 @@ details.credits li{break-inside:avoid;margin-bottom:5px}
 .newsletter{text-align:center}.newsletter button{background:#c9a227;border:0;padding:.7rem 1.2rem;border-radius:8px;font-weight:600;cursor:pointer}
 
 .miniature-buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.miniature-buy .btn,.miniature-top .btn{display:inline-flex;align-items:center;gap:10px}
+.miniature-model-img{width:96px;height:64px;object-fit:cover;border-radius:8px;background:#fff}
+@media(max-width:560px){.miniature-model-img{width:72px;height:48px}}
