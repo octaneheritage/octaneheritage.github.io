@@ -1,8 +1,10 @@
 name: Unzip site
 on:
+  workflow_dispatch:
   push:
     paths:
       - "octaneheritage-site.zip"
+      - "octaneheritage-site-*.zip"
 permissions:
   contents: write
 jobs:
@@ -13,6 +15,7 @@ jobs:
       - name: Unpack
         run: |
           set -e
+          for z in octaneheritage-site-*.zip; do if [ -f "$z" ]; then mv "$z" octaneheritage-site.zip; fi; done
           test -f octaneheritage-site.zip
           mkdir -p /tmp/site
           unzip -q -o octaneheritage-site.zip -d /tmp/site
@@ -23,8 +26,8 @@ jobs:
           fi
           echo "SRC=$SRC"
           ls -la "$SRC"
-          rsync -a --delete --exclude '.git/' --exclude '.github/' --exclude 'octaneheritage-site.zip' "$SRC"/ ./
-          rm -f octaneheritage-site.zip
+          rsync -a --delete --exclude '.git/' --exclude '.github/' --exclude 'octaneheritage-site*.zip' "$SRC"/ ./
+          rm -f octaneheritage-site.zip octaneheritage-site-*.zip
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
