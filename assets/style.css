@@ -245,3 +245,5 @@ details.credits li{break-inside:avoid;margin-bottom:5px}
 .related,.newsletter{max-width:760px;margin:2rem auto;padding:1.2rem;border:1px solid #333;border-radius:12px}
 .related ul{list-style:none;padding:0}.related li{margin:.5rem 0}
 .newsletter{text-align:center}.newsletter button{background:#c9a227;border:0;padding:.7rem 1.2rem;border-radius:8px;font-weight:600;cursor:pointer}
+
+.miniature-buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
