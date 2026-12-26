@@ -253,3 +253,27 @@ details.credits li{break-inside:avoid;margin-bottom:5px}
 .miniature-buy .btn,.miniature-top .btn{display:inline-flex;align-items:center;gap:10px}
 .miniature-model-img{width:96px;height:64px;object-fit:cover;border-radius:8px;background:#fff}
 @media(max-width:560px){.miniature-model-img{width:72px;height:48px}}
+
+/* 2026-12-26 upgrade: contrast, products, collector, filters, poll */
+:root{--muted:#cfc2a4;--faint:#a99a7a;--line:#3a3322}
+body{font-size:17.5px}.hook,.strand,.foot-tag{color:var(--muted)}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.product-card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;padding:10px}
+.product-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.product-body h3{font-size:25px}.product-body p{margin:0;color:var(--muted)}
+.product-price{font-weight:700;color:var(--gold2);font-size:19px}
+.product-body .btn{margin-top:auto;align-self:flex-start}
+.disclosure{color:var(--faint);font-size:14.5px;margin-top:14px}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.filter-row label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.filter-row select{min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px}
+.poll{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+.poll-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.poll-card h3{font-size:32px}.poll-vs{align-self:center;font-family:"Barlow Condensed";font-size:28px;color:var(--gold2)}
+.poll-result{min-height:1.5em;color:var(--gold2);font-weight:600}
+.collector-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.collector-nav a{border:1px solid var(--line);border-radius:999px;padding:9px 15px;text-decoration:none;font-weight:600;color:var(--ink)}
+.collector-nav a:hover{border-color:var(--gold);color:var(--gold2)}
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.product-grid{grid-template-columns:1fr}.poll{grid-template-columns:1fr}.poll-vs{text-align:center}.filter-row label{flex:1 1 42%}.filter-row select{width:100%}body{font-size:17px}.nav-links a{padding:9px 8px;font-size:14px}}
