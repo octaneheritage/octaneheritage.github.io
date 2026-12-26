@@ -277,3 +277,12 @@ body{font-size:17.5px}.hook,.strand,.foot-tag{color:var(--muted)}
 .collector-nav a:hover{border-color:var(--gold);color:var(--gold2)}
 @media(max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.product-grid{grid-template-columns:1fr}.poll{grid-template-columns:1fr}.poll-vs{text-align:center}.filter-row label{flex:1 1 42%}.filter-row select{width:100%}body{font-size:17px}.nav-links a{padding:9px 8px;font-size:14px}}
+
+/* 2026-12-26 final: gold collector nav, unified product cards */
+.nav-links a.nav-gold{color:var(--gold2,#e8c766);border:1px solid rgba(201,162,39,.65);background:rgba(201,162,39,.10)}
+.nav-links a.nav-gold:hover{background:rgba(201,162,39,.22);color:#fff2cf}
+.product-card img.book-cover{object-fit:contain;background:#171410;padding:14px}
+.product-card .product-body{display:flex;flex-direction:column;gap:8px;flex:1}
+.product-card .product-body .btn{margin-top:auto;align-self:flex-start}
+.product-card .read{align-self:flex-start}
+.book-card img.book-cover{width:100%;aspect-ratio:4/3;object-fit:contain;background:#171410;border-radius:8px;padding:10px}

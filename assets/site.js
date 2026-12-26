@@ -93,3 +93,12 @@ document.querySelectorAll('.lite-embed[data-youtube-id]').forEach(function(el){
   voteBtns.forEach(function(b){b.onclick=function(){try{localStorage.setItem('oh-poll-959-f40',b.dataset.vote);}catch(e){}show(b.dataset.vote);if(window.ohTrack)ohTrack('poll_vote',{poll:'porsche-959-vs-ferrari-f40',choice:b.dataset.vote});};});
  }
 })();
+
+// Auto story counter from sitemap (updates itself after each publish) + Surprise from live grid
+(function(){
+ var els=document.querySelectorAll('[data-story-count]');
+ if(els.length&&window.fetch){fetch('/sitemap.xml').then(function(r){return r.text();}).then(function(t){var n=(t.match(/\/cars\/[a-z0-9-]+\//g)||[]).length;if(n>0)els.forEach(function(e){e.textContent=n;});}).catch(function(){});}
+ var s=document.getElementById('surprise');
+ if(s){var links=[].map.call(document.querySelectorAll('#grid .card h3 a'),function(a){return a.getAttribute('href');}).filter(Boolean);
+  if(links.length)s.onclick=function(){location.href=links[Math.floor(Math.random()*links.length)];};}
+})();
