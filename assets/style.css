@@ -246,6 +246,8 @@ details.credits li{break-inside:avoid;margin-bottom:5px}
 .related ul{list-style:none;padding:0}.related li{margin:.5rem 0}
 .newsletter{text-align:center}.newsletter button{background:#c9a227;border:0;padding:.7rem 1.2rem;border-radius:8px;font-weight:600;cursor:pointer}
 
+.table-wrap{overflow-x:auto;margin:22px 0}.article table{border-collapse:collapse;width:100%;font-size:15.5px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;color:#e6dcc4}.article th{color:var(--gold2);font-family:"Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+
 .miniature-buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 .miniature-buy .btn,.miniature-top .btn{display:inline-flex;align-items:center;gap:10px}
