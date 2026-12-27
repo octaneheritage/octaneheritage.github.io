@@ -1,10 +1,9 @@
 name: Unzip site
 on:
-  workflow_dispatch:
   push:
     paths:
-      - "octaneheritage-site.zip"
-      - "octaneheritage-site-*.zip"
+      - 'octaneheritage-site-2026-12-27-audi-a8-d2.zip'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -12,26 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack
+      - name: Unzip and deploy
         run: |
-          set -e
-          for z in octaneheritage-site-*.zip; do if [ -f "$z" ]; then mv "$z" octaneheritage-site.zip; fi; done
-          test -f octaneheritage-site.zip
-          mkdir -p /tmp/site
-          unzip -q -o octaneheritage-site.zip -d /tmp/site
-          SRC=/tmp/site
-          if [ ! -f "$SRC/index.html" ]; then
-            INNER=$(find /tmp/site -maxdepth 2 -name index.html | head -1)
-            SRC=$(dirname "$INNER")
-          fi
-          echo "SRC=$SRC"
-          ls -la "$SRC"
-          rsync -a --delete --exclude '.git/' --exclude '.github/' --exclude 'octaneheritage-site*.zip' "$SRC"/ ./
-          rm -f octaneheritage-site.zip octaneheritage-site-*.zip
-      - name: Commit
-        run: |
+          mkdir -p .unzip-tmp
+          unzip -o octaneheritage-site-2026-12-27-audi-a8-d2.zip -d .unzip-tmp
+          rsync -a --delete --exclude '.git/' --exclude '.github/' --exclude '.unzip-tmp/' --exclude 'octaneheritage-site-2026-12-27-audi-a8-d2.zip' .unzip-tmp/ ./
+          rm -rf .unzip-tmp octaneheritage-site-2026-12-27-audi-a8-d2.zip .github/workflows/unzip.yml
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Deploy site from zip"
+          git commit -m "Publish Audi A8 D2 (episode 021)"
           git push
