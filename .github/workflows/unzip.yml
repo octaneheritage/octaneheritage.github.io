@@ -1,0 +1,47 @@
+name: Unzip site
+
+on:
+  push:
+    paths:
+      - "octaneheritage-site-*.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Unpack newest zip over the site, then remove it
+        run: |
+          set -e
+          ZIP=$(ls -t octaneheritage-site-*.zip 2>/dev/null | head -n1 || true)
+          if [ -z "$ZIP" ]; then echo "No zip found - nothing to do."; exit 0; fi
+          echo "Unpacking $ZIP"
+          # 1) list everything the zip contains
+          unzip -Z1 "$ZIP" | sort > /tmp/inzip.txt
+          wc -l /tmp/inzip.txt
+          # 2) remove files that exist in the repo but NOT in the zip
+          #    (keeps .git, .github/workflows, CNAME, and the zip itself)
+          git ls-files | sort > /tmp/inrepo.txt
+          comm -23 /tmp/inrepo.txt /tmp/inzip.txt | grep -vE '^(\.github/|CNAME$|octaneheritage-site-.*\.zip$)' > /tmp/stale.txt || true
+          echo "Stale files to remove:"; wc -l /tmp/stale.txt; head -50 /tmp/stale.txt || true
+          if [ -s /tmp/stale.txt ]; then git rm -q --ignore-unmatch --pathspec-from-file=/tmp/stale.txt; fi
+          # 3) unpack (overwrite)
+          unzip -o -q "$ZIP"
+          # 4) remove the zip and this workflow (one-shot)
+          rm -f "$ZIP" .github/workflows/unzip.yml
+          git add -A
+          git config user.name "octaneheritage"
+          git config user.email "octaneheritage@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Deploy site from $ZIP"
+            git push
+          fi
