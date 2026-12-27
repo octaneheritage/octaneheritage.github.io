@@ -286,3 +286,5 @@ body{font-size:17.5px}.hook,.strand,.foot-tag{color:var(--muted)}
 .product-card .product-body .btn{margin-top:auto;align-self:flex-start}
 .product-card .read{align-self:flex-start}
 .book-card img.book-cover{width:100%;aspect-ratio:4/3;object-fit:contain;background:#171410;border-radius:8px;padding:10px}
+
+.byline{color:var(--muted);font-size:14.5px;margin:6px 0 0}.byline a{color:var(--gold,#c9a227)}.trust-strip{padding:8px 20px 4px}.trust-strip h2{font-size:26px;margin-bottom:6px}.trust-strip p{color:var(--muted);max-width:72ch}.foot-cookie{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}

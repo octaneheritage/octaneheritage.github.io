@@ -102,3 +102,6 @@ document.querySelectorAll('.lite-embed[data-youtube-id]').forEach(function(el){
  if(s){var links=[].map.call(document.querySelectorAll('#grid .card h3 a'),function(a){return a.getAttribute('href');}).filter(Boolean);
   if(links.length)s.onclick=function(){location.href=links[Math.floor(Math.random()*links.length)];};}
 })();
+
+// Footer cookie-settings: clear stored choice and reload so the banner returns.
+document.addEventListener('click',function(e){if(e.target.closest('[data-cookie-settings]')){try{localStorage.removeItem('oh-cookie-consent');}catch(err){}location.reload();}});
