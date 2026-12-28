@@ -1,0 +1,32 @@
+name: Unzip site
+on:
+  push:
+    paths: ['*.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract newest zip over site
+        run: |
+          set -e
+          ZIP=$(ls -t *.zip | head -1)
+          echo "Deploying $ZIP"
+          mkdir -p /tmp/site
+          unzip -q "$ZIP" -d /tmp/site
+          if [ $(ls /tmp/site | wc -l) -eq 1 ] && [ -d "/tmp/site/$(ls /tmp/site)" ]; then
+            SRC="/tmp/site/$(ls /tmp/site)"
+          else
+            SRC=/tmp/site
+          fi
+          echo "Source: $SRC"
+          ls "$SRC" | head -30
+          rsync -a --delete --exclude=.git "$SRC"/ ./
+          git config user.name "octaneheritage"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Deploy site from $ZIP" || echo "Nothing changed"
+          git push
