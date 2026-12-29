@@ -105,3 +105,12 @@ document.querySelectorAll('.lite-embed[data-youtube-id]').forEach(function(el){
 
 // Footer cookie-settings: clear stored choice and reload so the banner returns.
 document.addEventListener('click',function(e){if(e.target.closest('[data-cookie-settings]')){try{localStorage.removeItem('oh-cookie-consent');}catch(err){}location.reload();}});
+
+// 2026-12-29 share buttons + shop/poll CTA on car stories
+(function(){
+ if(!/^\/cars\//.test(location.pathname))return;
+ var url=encodeURIComponent(location.href),title=encodeURIComponent(document.title);
+ var box=document.createElement('section');box.className='article-cta';
+ box.innerHTML='<h2>Enjoyed this story?</h2><p>Share it with a fellow petrolhead, vote in our 959 vs F40 poll, or visit the official Octane Heritage shop.</p><div class="share-row"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+url+'">Share on Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url='+url+'&text='+title+'">Share on X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+title+'%20'+url+'">WhatsApp</a><a href="/#poll">959 vs F40 vote</a><a href="https://octane-heritage-shop.fourthwall.com" target="_blank" rel="noopener">Visit the shop</a></div>';
+ var footer=document.querySelector('footer'); if(footer)footer.parentNode.insertBefore(box,footer); else document.body.appendChild(box);
+})();

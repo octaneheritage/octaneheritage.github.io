@@ -290,3 +290,16 @@ body{font-size:17.5px}.hook,.strand,.foot-tag{color:var(--muted)}
 .byline{color:var(--muted);font-size:14.5px;margin:6px 0 0}.byline a{color:var(--gold,#c9a227)}.trust-strip{padding:8px 20px 4px}.trust-strip h2{font-size:26px;margin-bottom:6px}.trust-strip p{color:var(--muted);max-width:72ch}.foot-cookie{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
 
 .strawpoll-embed{max-width:720px;margin:0 auto}.ml-embedded{max-width:520px;margin:18px auto 0}
+
+/* 2026-12-29 prominent shop + poll + share */
+.shop-hero{margin:28px 0 44px;padding:clamp(24px,5vw,52px);border:2px solid var(--gold,#c9a227);border-radius:22px;background:radial-gradient(circle at 85% 0,rgba(201,162,39,.30),transparent 42%),linear-gradient(135deg,#241b08,#0d0b07 62%);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 6px rgba(201,162,39,.08)}
+.shop-hero .eyebrow,.poll-hero .eyebrow{color:var(--gold2,#e8c766);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.shop-hero h2{font-size:clamp(44px,8vw,84px);line-height:.92;margin:8px 0 14px;text-transform:uppercase}.shop-hero h2 span{color:var(--gold2,#e8c766)}
+.shop-lead{font-size:clamp(19px,2.6vw,26px);max-width:760px;color:#fff4d6}
+.shop-designs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}.shop-designs figure{margin:0;background:#000;border:1px solid rgba(201,162,39,.55);border-radius:14px;overflow:hidden}.shop-designs img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.shop-designs figcaption{padding:12px 14px;font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700}
+.shop-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.shop-cta .btn{font-size:20px;padding:16px 28px}.shop-price{color:#fff4d6;font-weight:700}
+.poll-hero{margin:44px 0;padding:clamp(24px,5vw,48px);border:2px solid var(--gold,#c9a227);border-radius:22px;background:linear-gradient(135deg,rgba(201,162,39,.20),#100e0a 55%);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.poll-hero h2{font-size:clamp(42px,7vw,76px);line-height:.95;margin:8px 0}.poll-hero h2 span{color:var(--gold2,#e8c766)}.poll-hero .sec-head p{font-size:20px;color:#fff4d6}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0 4px}.share-row a,.share-row button{border:1px solid var(--gold,#c9a227);background:rgba(201,162,39,.12);color:#fff4d6;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.share-row a:hover,.share-row button:hover{background:rgba(201,162,39,.30)}
+.article-cta{max-width:760px;margin:34px auto;padding:24px;border:2px solid var(--gold,#c9a227);border-radius:18px;background:linear-gradient(135deg,rgba(201,162,39,.18),#100e0a);text-align:center}.article-cta h2{font-size:36px;margin:0 0 8px}
+@media(max-width:700px){.shop-designs{grid-template-columns:1fr}.shop-designs img{aspect-ratio:16/10}.shop-cta .btn{width:100%;text-align:center}}
