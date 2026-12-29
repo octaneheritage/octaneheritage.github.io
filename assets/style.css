@@ -310,3 +310,11 @@ body{font-size:17.5px}.hook,.strand,.foot-tag{color:var(--muted)}
 .shop-designs img{width:100%;height:300px;max-height:300px;aspect-ratio:auto;object-fit:contain;object-position:center;background:#000;padding:8px;box-sizing:border-box}
 .shop-designs figcaption{font-size:19px;text-align:center}
 @media(max-width:700px){.shop-designs{grid-template-columns:repeat(3,1fr);gap:8px}.shop-designs img{height:150px;max-height:150px;padding:4px}.shop-designs figcaption{font-size:14px;padding:8px 4px}}
+
+/* claude-fixes-v14 */
+.shop-designs{grid-template-columns:repeat(4,1fr);max-width:1040px}
+.shop-designs figure a{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.shop-uk{color:#fff4d6;font-weight:600;margin:10px 0 0}
+.foot-credits{margin:14px 0 0}
+.newsletter-fallback{font-size:14px;opacity:.85;max-width:520px;margin:12px auto 0}
+@media(max-width:700px){.shop-designs{grid-template-columns:repeat(2,1fr)}}
