@@ -24,7 +24,7 @@ function ohTrack(name,data){
  if(window.gtag)gtag('event',name,params);
 }
 // Partner (affiliate) link clicks; links carry data-partner/data-car/data-product.
-document.addEventListener('click',function(e){var a=e.target.closest('a[data-partner]');if(a)ohTrack('partner_click',{partner:a.dataset.partner,car:a.dataset.car||'',product:a.dataset.product||'',link_url:a.href,page_path:location.pathname});});
+document.addEventListener('click',function(e){var s=e.target.closest('a[data-event]');if(s)ohTrack(s.dataset.event,{page_path:location.pathname});var a=e.target.closest('a[data-partner]');if(a)ohTrack('partner_click',{partner:a.dataset.partner,car:a.dataset.car||'',product:a.dataset.product||'',link_url:a.href,page_path:location.pathname});});
 // Engagement: time on page + max scroll depth, sent on pagehide.
 var ohStart=Date.now(),ohMaxScroll=0;
 addEventListener('scroll',function(){var h=document.documentElement;ohMaxScroll=Math.max(ohMaxScroll,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight));},{passive:true});
