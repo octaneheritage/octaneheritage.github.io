@@ -337,3 +337,6 @@ img{height:auto}
 .owner-article .note{font-size:.9rem;color:var(--muted)}
 .owner-submit{border:1px solid var(--line);border-radius:12px;padding:20px;margin:34px 0;background:rgba(255,255,255,.03)}
 @media(max-width:620px){.owner-specs{grid-template-columns:1fr}.owner-article table{font-size:.85rem}}
+
+/* Comments: GraphComment (2027-01-01) */
+.comments{max-width:760px;margin:2rem auto;padding:1.2rem;border:1px solid #333;border-radius:12px}.comments h2{margin-top:0}
