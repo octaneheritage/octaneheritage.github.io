@@ -325,3 +325,15 @@ img{height:auto}
 .detail figure img{max-width:100%;width:auto;height:auto;object-fit:contain;object-position:center;background:#100e0a;border-radius:12px;margin:18px auto 6px}
 .detail figcaption{color:var(--muted);font-size:15px;margin-top:9px}
 .detail figcaption .credit{display:block;color:var(--faint);font-size:13px;margin-top:2px}
+
+/* Owners' Experiences */
+.owner-note{border:1px solid rgba(201,162,39,.55);background:rgba(201,162,39,.08);border-radius:12px;padding:16px 18px;margin:22px 0}
+.owner-note p{margin:.35em 0}
+.owner-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em 1.15em;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1em 0}
+.owner-specs div{min-width:0}.owner-specs dt{font-size:.8rem;color:var(--faint)}.owner-specs dd{margin:0;font-weight:650}
+.owner-article table{width:100%;border-collapse:collapse;margin:1.1em 0}
+.owner-article th,.owner-article td{text-align:left;padding:.6em;border-bottom:1px solid var(--line);vertical-align:top}
+.owner-article blockquote{margin:1.2em 0;padding:.6em 1em;border-left:4px solid var(--gold);font-size:1.15rem;font-weight:650}
+.owner-article .note{font-size:.9rem;color:var(--muted)}
+.owner-submit{border:1px solid var(--line);border-radius:12px;padding:20px;margin:34px 0;background:rgba(255,255,255,.03)}
+@media(max-width:620px){.owner-specs{grid-template-columns:1fr}.owner-article table{font-size:.85rem}}
