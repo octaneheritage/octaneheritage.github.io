@@ -78,19 +78,13 @@ document.querySelectorAll('.lite-embed[data-youtube-id]').forEach(function(el){
   },{once:true});
 });
 
-// Garage filters (manufacturer/country/decade/category) + 959 vs F40 vote (device-local, no invented totals)
+// Garage filters (manufacturer/country/decade/category)
 (function(){
  var cards=document.querySelectorAll('#grid .card');
  var sels={make:document.getElementById('f-make'),country:document.getElementById('f-country'),decade:document.getElementById('f-decade'),category:document.getElementById('f-category')};
  if(cards.length&&sels.make){
   function applyFilters(){var shown=0;cards.forEach(function(c){var ok=true;for(var k in sels){var v=sels[k]&&sels[k].value;if(v&&c.dataset[k]!==v)ok=false;}if(c.hidden===false||ok){/* strand/search handled separately; only hide on mismatch */}c.dataset.filterOk=ok?'1':'0';if(!ok)c.hidden=true;else if(c.dataset.strandOk!=='0')c.hidden=false;if(!c.hidden)shown++;});var e=document.getElementById('empty');if(e)e.hidden=shown>0;}
   Object.values(sels).forEach(function(s){if(s)s.addEventListener('change',applyFilters);});
- }
- var voteBtns=document.querySelectorAll('[data-vote]'),res=document.getElementById('poll-result');
- if(voteBtns.length&&res){
-  function show(v){res.textContent=v?('Your vote: '+v+'. Totals are counted from real votes only — no invented percentages here.'):'Pick your winner.';}
-  try{show(localStorage.getItem('oh-poll-959-f40'));}catch(e){show(null);}
-  voteBtns.forEach(function(b){b.onclick=function(){try{localStorage.setItem('oh-poll-959-f40',b.dataset.vote);}catch(e){}show(b.dataset.vote);if(window.ohTrack)ohTrack('poll_vote',{poll:'porsche-959-vs-ferrari-f40',choice:b.dataset.vote});};});
  }
 })();
 
@@ -106,11 +100,10 @@ document.querySelectorAll('.lite-embed[data-youtube-id]').forEach(function(el){
 // Footer cookie-settings: clear stored choice and reload so the banner returns.
 document.addEventListener('click',function(e){if(e.target.closest('[data-cookie-settings]')){try{localStorage.removeItem('oh-cookie-consent');}catch(err){}location.reload();}});
 
-// 2026-12-29 share buttons + shop/poll CTA on car stories
 (function(){
  if(!/^\/cars\//.test(location.pathname))return;
  var url=encodeURIComponent(location.href),title=encodeURIComponent(document.title);
  var box=document.createElement('section');box.className='article-cta';
- box.innerHTML='<h2>Enjoyed this story?</h2><p>Share it with a fellow petrolhead, vote in our 959 vs F40 poll, or visit the official Octane Heritage shop.</p><div class="share-row"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+url+'">Share on Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url='+url+'&text='+title+'">Share on X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+title+'%20'+url+'">WhatsApp</a><a href="/#poll">959 vs F40 vote</a><a href="https://octane-heritage-shop.fourthwall.com" target="_blank" rel="noopener">Visit the shop</a></div>';
+ box.innerHTML='<h2>Enjoyed this story?</h2><p>Share it with a fellow petrolhead, or visit the official Octane Heritage shop.</p><div class="share-row"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+url+'">Share on Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url='+url+'&text='+title+'">Share on X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+title+'%20'+url+'">WhatsApp</a><a href="https://octane-heritage-shop.fourthwall.com" target="_blank" rel="noopener">Visit the shop</a></div>';
  var footer=document.querySelector('footer'); if(footer)footer.parentNode.insertBefore(box,footer); else document.body.appendChild(box);
 })();
